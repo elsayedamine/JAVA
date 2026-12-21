@@ -1,6 +1,7 @@
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.stream.Stream;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 import java.io.IOException;
 import java.nio.file.DirectoryNotEmptyException;
@@ -55,6 +56,7 @@ public class FileManager
         if (!Files.isDirectory(destination))
             throw new InvalidCommandException("FileManager: '" + cmd[1] + "' is not a directory");
         cwd = destination;
+        System.out.println(cwd);
     }
     private void mv(String[] cmd) throws InvalidCommandException, IOException
     {
@@ -94,11 +96,12 @@ public class FileManager
     }
     public void run()
     {
+        System.out.println(cwd);
         while (true)
         {
             System.out.print("~ ");
-            String[] cmd = sc.nextLine().split("\\s+");
             try {
+                String[] cmd = sc.nextLine().split("\\s+");
                 if (cmd[0].equals(Cmd.EXIT.getValue()))
                     break;
                 else if (cmd[0].equals(Cmd.LS.getValue()))
@@ -108,7 +111,10 @@ public class FileManager
                 else if (cmd[0].equals(Cmd.CD.getValue()))
                     cd(cmd);
                 else
-                    System.out.println("Command not found");
+                    System.out.println("FileManager: '" + cmd[0] + "' Command not found");
+            } catch (NoSuchElementException e) {
+                System.out.println();
+                break;
             } catch (Exception e) {
                 System.err.println(e.getMessage());
             }
